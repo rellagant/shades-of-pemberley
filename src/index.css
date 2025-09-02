@@ -1,68 +1,133 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+@import 'bulma/css/bulma.css';
 
 body {
+  font-family: 'Georgia', serif;
+  background-color: #f5f5f5;
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  padding: 0;
+}
+
+.pride-prejudice {
+  background: linear-gradient(135deg, #f8f4e6 0%, #e8dcc0 100%);
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.fancy-title {
+  font-family: 'Georgia', serif;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(234, 227, 227, 0.1);
+  color: #77ace1;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.donation-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  border: 1px solid rgba(0,0,0,0.1);
+  overflow: visible;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.donation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.payment-container {
+  margin: 1rem 0;
+  min-height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  margin-left: 3rem;
+}
+
+.todaq-payment-element {
+  width: 100%;
+  max-width: 280px;
+}
+
+/* Custom styling for TODAQ payment buttons to match theme */
+.todaq-payment-element button {
+  font-family: 'Georgia', serif !important;
+  font-weight: bold !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+}
+
+/* Ensure TODAQ modal can break out of card constraints */
+.todaq-payment-element iframe {
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.hero-quote {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #5a6c7d;
+  border-left: 4px solid #FDB902;
+  padding-left: 1rem;
+  margin: 2rem 0;
+}
+
+.estate-links {
+  margin-top: 3rem;
+}
+
+.estate-links .button {
+  margin: 0.5rem;
+  font-family: 'Georgia', serif;
+}
+
+.navbar {
+  background-color: rgba(248, 244, 230, 0.9) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.card-header {
+  background-color: rgba(49, 186, 36, 0.254);
+}
+
+.notification.is-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+@media screen and (max-width: 768px) {
+  .donation-card {
+    margin-bottom: 2rem;
   }
-  a:hover {
-    color: #747bff;
+  
+  .title.is-1 {
+    font-size: 2rem !important;
   }
-  button {
-    background-color: #f9f9f9;
+  
+  .payment-container {
+    min-height: 50px;
+    padding: 0 0.5rem;
+    margin-left: 4rem;
+  }
+  
+  .todaq-payment-element {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .payment-container {
+    min-height: 45px;
+    padding: 0 0.25rem;
+    margin-left: 3rem;
+  }
+  
+  .donation-card .card-content {
+    padding: 1rem 0.75rem;
+  }
+  
+  .hero-quote {
+    font-size: 1rem;
+    margin: 1rem 0;
   }
 }
