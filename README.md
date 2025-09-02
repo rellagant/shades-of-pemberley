@@ -67,13 +67,13 @@ VITE_TODAQ_HASH_5_CENTS=unique_hash_for_5_cents
 useEffect(() => {
   const initialize = async () => {
     try {
-      const paymentEngine = await loadMicroPayments(
+      const micro = await loadMicroPayments(
         import.meta.env.VITE_TODAQ_PUBLIC_SECRET,
         {
           apiVersion: "main",
         }
       );
-      setEngine(paymentEngine);
+      setMicro(micro);
     } catch (error) {
       console.error("Failed to initialize payment engine:", error);
     }
@@ -87,7 +87,7 @@ useEffect(() => {
 Returns promise that resolves to a micro object containing the payment engine instance
 
 ```typescript
-const paymentEngine = await loadMicroPayments(
+const micro = await loadMicroPayments(
   import.meta.env.VITE_TODAQ_PUBLIC_SECRET, // Merchant Public Key | Public Secret
   { apiVersion: 'main' }                     // API Configuration
 );
@@ -96,7 +96,7 @@ const paymentEngine = await loadMicroPayments(
 ### 4. elements() Method
 
 ```typescript
-const elements = paymentEngine.elements();
+const elements = engine.elements();
 ```
 
 Returns an elements object with methods to create different payment UI components 
@@ -140,7 +140,7 @@ The PaymentButton component receives props from Donation.tsx with environment va
 <PaymentButton
   amount={5.0}
   hash={HASH_5}
-  engine={engine}
+  engine={micro}
   title="Grand Benefactor"
   description="Depollution of the Shades of Pemberley"
   buttonClass="is-success"
@@ -150,7 +150,7 @@ The PaymentButton component receives props from Donation.tsx with environment va
 **Props Explanation:**
 - `amount`: The donation amount in dollars
 - `hash`: Unique payment identifier from environment variables  
-- `engine`: Initialized payment engine instance
+- `engine`: Initialized payment engine/micro instance
 - `title`: Display title for the donation tier
 - `description`: Descriptive text for the donation option
 - `buttonClass`: Bulma CSS class for styling
